@@ -1,0 +1,60 @@
+# Proyecto Gatitos: Gestor de Tareas
+
+Este proyecto es una aplicación web desarrollada en React + TypeScript para la gestión de tareas relacionadas con el cuidado de gatos. La aplicación utiliza el Envision Framework (Porygon) para la creación de formularios y tablas.
+
+## Características Principales
+
+* Formulario de Registro: Permite crear nuevas tareas con campos como título, descripción, fecha límite, estado y responsable
+* Vista de Tabla: Muestra todas las tareas registradas en formato tabular con capacidad de ordenamiento y visualización
+* Validación de Datos: Validación automática de campos requeridos con mensajes de error descriptivos
+
+## Tecnologías Utilizadas
+* React
+* TypeScript 
+* Envision Framework (Porygon): Framework personalizado para formularios y tablas empresariales
+  * `EFWForm`: Componente de formulario dinámico
+  * `EFWTable`: Componente de tabla con funcionalidades avanzadas
+* Fluent UI v9.0.0: Sistema de diseño de Microsoft para componentes React
+* React Scripts: Configuración y scripts de desarrollo para Create React App
+
+# Estructura del Proyecto
+proyecto-gatitos/
+   public/
+       index.html             
+    src/
+        components/
+            ProyGatitosForm.tsx    # Componente del formulario de registro
+            ProyGatitosTable.tsx   # Componente de la tabla de tareas
+            Styles.css             # Estilos compartidos de componentes
+        App.tsx                    # Componente principal de la aplicación
+        App.css                    # Estilos del contenedor principal
+        index.tsx                  # Punto de entrada de React
+        index.css                  # Estilos globales
+    package.json                   
+    tsconfig.json                  
+
+
+# Instalación y Ejecución
+
+# Pasos de Instalación
+
+1. Instalar dependencias
+   ```
+   npm install
+   ```
+
+2. Ejecutar la aplicación en modo desarrollo
+   ```bash
+   npm start
+   ```
+   La aplicación se abrirá en [http://localhost:3000](http://localhost:3000)
+
+
+# Soporte y Documentación
+
+Para más información sobre las tecnologías utilizadas:
+
+* [Documentación de React](https://react.dev/)
+* [Documentación de TypeScript](https://www.typescriptlang.org/docs/)
+* [Fluent UI React](https://react.fluentui.dev/)
+* Envision Framework (Porygon): Documentación interna
