@@ -48,13 +48,3 @@ proyecto-gatitos/
    npm start
    ```
    La aplicación se abrirá en [http://localhost:3000](http://localhost:3000)
-
-
-# Soporte y Documentación
-
-Para más información sobre las tecnologías utilizadas:
-
-* [Documentación de React](https://react.dev/)
-* [Documentación de TypeScript](https://www.typescriptlang.org/docs/)
-* [Fluent UI React](https://react.fluentui.dev/)
-* Envision Framework (Porygon): Documentación interna
