@@ -17,7 +17,7 @@ interface GatitosTableProps {
 
 export const GatitosTable: React.FC<GatitosTableProps> = ({ tareas }) => {
   const fields: EFWFormFieldProps[] = [
-    { id: 'titulo', typeAsString: 'Text', internalName: 'titulo',title: 'Tarea',required: true },
+    { id: 'titulo', typeAsString: 'Text', internalName: 'titulo',title: 'Tarea', required: true },
     { id: 'descripcion', typeAsString: 'Note', internalName: 'descripcion',title: 'Descripción'},
     { id: 'fechaPlazo', typeAsString: 'Date', internalName: 'fechaPlazo',title: 'Fecha Límite'},
     { id: 'estado', typeAsString: 'Choice', internalName: 'estado',title: 'Estado',
@@ -25,7 +25,7 @@ export const GatitosTable: React.FC<GatitosTableProps> = ({ tareas }) => {
         { key: 'Pendiente', text: 'Pendiente' },
         { key: 'En curso', text: 'En curso' },
         { key: 'Completado', text: 'Completado' }
-      ]},
+      ], required: true },
     { id: 'responsable', typeAsString: 'Text', internalName: 'responsable', title: 'Responsable'},
   ];
 

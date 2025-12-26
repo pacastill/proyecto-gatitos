@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { 
     EFWForm, 
-    type EFWFormFieldProps 
+    type EFWFormFieldProps,
+    type EFWFormMessageBar
 } from '@envisiongroup/porygon';
 import './Styles.css';
 
@@ -19,7 +20,9 @@ interface GatitosFormProps {
 
 export const GatitosForm: React.FC<GatitosFormProps> = ({ onTareaCreada }) => {
   const [formValues, setFormValues] = useState<any>({});
+  const [messages, setMessages] = useState<EFWFormMessageBar[]>([]);
   const formRef = useRef<any>(null);
+
   const fields: EFWFormFieldProps[] = [
     { id: 'titulo', typeAsString: 'Text', internalName: 'titulo',title: 'Nombre de Tarea',placeholder: 'Ej: Comprar latas de comida humeda',required: true},
     { id: 'descripcion', typeAsString: 'Note', internalName: 'descripcion',title: 'Descripción de la tarea',placeholder: 'Ej: Ir al súper por latas de comida húmeda PurinaCat...'},
@@ -34,10 +37,18 @@ export const GatitosForm: React.FC<GatitosFormProps> = ({ onTareaCreada }) => {
   ];
 
   const handleGuardar = () => {
+    setMessages([]);
+
     if (formRef.current && formRef.current.validateForm) {
       const isValid = formRef.current.validateForm();
       if (!isValid) {
-        alert('Por favor completa todos los campos requeridos');
+        setMessages([{
+          id: 'error-validation',
+          title: 'Error de validación',
+          intent: 'error',
+          message: 'Por favor completa todos los campos requeridos (Nombre de Tarea y Estado)',
+          dismissable: true
+        }]);
         return;
       }
     }
@@ -50,12 +61,24 @@ export const GatitosForm: React.FC<GatitosFormProps> = ({ onTareaCreada }) => {
 
     // Validación manual adicional por si las moscas
     if (!formValues.titulo || formValues.titulo.trim() === '') {
-      alert('Por favor completa el campo "Nombre de Tarea"');
+      setMessages([{
+        id: 'error-titulo',
+        title: 'Campo requerido',
+        intent: 'error',
+        message: 'El campo "Nombre de Tarea" es obligatorio',
+        dismissable: true
+      }]);
       return;
     }
 
     if (!estadoValue || estadoValue.trim() === '') {
-      alert('Por favor selecciona un "Estado"');
+      setMessages([{
+        id: 'error-estado',
+        title: 'Campo requerido',
+        intent: 'error',
+        message: 'Debes seleccionar un "Estado" para la tarea',
+        dismissable: true
+      }]);
       return;
     }
 
@@ -85,12 +108,18 @@ export const GatitosForm: React.FC<GatitosFormProps> = ({ onTareaCreada }) => {
       responsable: formValues.responsable ? formValues.responsable.trim() : ''
     };
         
-    onTareaCreada(nuevaTarea);
-    
-    if (formRef.current && formRef.current.resetValues) {
-      formRef.current.resetValues();
+    try {
+      onTareaCreada(nuevaTarea);
+    } catch (error) {
+      // Mostrar mensaje de error si algo falla
+      setMessages([{
+        id: 'error-guardar',
+        title: 'Error al guardar',
+        intent: 'error',
+        message: 'Ocurrió un error al intentar guardar la tarea. Por favor intenta nuevamente.',
+        dismissable: true
+      }]);
     }
-    setFormValues({});
   };
 
   return (

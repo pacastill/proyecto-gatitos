@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GatitosForm } from './components/ProyGatitosForm';
 import { GatitosTable } from './components/ProyGatitosTable';
 import './App.css';
+import { AddCircle24Regular, List24Regular } from '@fluentui/react-icons';
 
 interface IGatitoTarea {
   id: string;
@@ -54,18 +55,12 @@ const App: React.FC = () => {
     <div className="app-main-container">
     <nav className="app-nav">
       <div className="nav-content">
-        <button 
-          onClick={() => setVista('formulario')}
-          className={`nav-button ${vista === 'formulario' ? 'active' : ''}`}
-        >
-         Nuevo Registro
-        </button>
-        <button 
-          onClick={() => setVista('tabla')}
-          className={`nav-button ${vista === 'tabla' ? 'active' : ''}`}
-        >
-           Ver Tareas ({tareas.length})
-        </button>
+        <button onClick={() => setVista('formulario')} className={`nav-button ${vista === 'formulario' ? 'active' : ''}`}>
+        <AddCircle24Regular /> Nuevo Registro
+      </button>
+      <button onClick={() => setVista('tabla')} className={`nav-button ${vista === 'tabla' ? 'active' : ''}`}>
+        <List24Regular /> Ver Tareas ({tareas.length})
+      </button>
       </div>
     </nav>
 
